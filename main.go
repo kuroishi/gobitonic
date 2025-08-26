@@ -6,7 +6,6 @@ import (
 	"math"
 	"os"
 	"strconv"
-	"strings"
 )
 
 func kernel(nums []int, p int, q int) {
@@ -22,19 +21,17 @@ func kernel(nums []int, p int, q int) {
 }
 
 func ReadIns() ([]int, error) {
-	reader := bufio.NewReader(os.Stdin)
-	input, err := reader.ReadString('\n')
-	if err != nil {
-		return nil, err
-	}
-	strNums := strings.Fields(input)
 	var nums []int
-	for _, str := range strNums {
-		num, err := strconv.Atoi(str)
+	scanner := bufio.NewScanner(os.Stdin)
+	for scanner.Scan() {
+		num, err := strconv.Atoi(scanner.Text())
 		if err != nil {
 			return nil, fmt.Errorf("input is invalid")
 		}
 		nums = append(nums, num)
+	}
+	if err := scanner.Err(); err != nil {
+		return nil, fmt.Errorf("reading standard input:", err)
 	}
 	return nums, nil
 }
@@ -44,7 +41,7 @@ func main() {
 	if err != nil {
 		return
 	}
-	fmt.Println(nums);
+	//fmt.Println(nums);
 	for i := 0; i < int(math.Log2(float64(len(nums)))); i++ {
 		for j := 0; j <= i; j ++ {
 			kernel(nums, i, j)
