@@ -8,6 +8,21 @@ import (
 	"strconv"
 )
 
+/*
+   昇順、降順は、以下のように、配列の index 番号を、その回のループ番号
+   で、右シフト >> して確認してみると良い。
+e.g.   
+% sh -xc "numtrans `perl -E 'say 1 << 3'`"
++ numtrans 8
+input: 8
+
+                               8
+                             010
+                             0x8
+                            1000
+                         0.0.0.8
+ */
+
 func kernel(nums []int, p int, q int) {
 	d := 1 << (p - q)
 	for i := 0; i < len(nums); i++ {
