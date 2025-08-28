@@ -28,9 +28,7 @@ func kernel(nums []int, p int, q int) {
 	for i := 0; i < len(nums); i++ {
 		up := ((i >> p) & 2) == 0
 		if (i & d) == 0 && (nums[i] > nums[i | d]) == up {
-			t := nums[i]
-			nums[i] = nums[i | d];
-			nums[i | d] = t;
+			nums[i], nums[i | d] = nums[i | d], nums[i]
 		}
 	}
 }
